@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mosiur Rahaman | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --blue: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,24,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #1e293b;
+}
+
+nav {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--blue);
+    background: #0c2539;
+    border: 1px solid #164e63;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero h3 {
+    font-size: 22px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--blue);
+    color: #07111f;
+}
+
+.secondary {
+    border: 1px solid #334155;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.profile-box {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-box img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 2px solid #164e63;
+    box-shadow: 0 0 50px #0ea5e933;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* ABOUT */
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #24344d;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.info {
+    background: #172338;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.info strong {
+    color: var(--blue);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid #24344d;
+    padding: 28px;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.skill-card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* EDUCATION */
+
+.education-card {
+    max-width: 750px;
+    margin: auto;
+    background: var(--card);
+    border-left: 4px solid var(--blue);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.education-card h3 {
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid #24344d;
+    padding: 30px;
+    border-radius: 13px;
+}
+
+.project-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid #24344d;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+footer {
+    border-top: 1px solid #24344d;
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #111a2b;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile-box {
+        order: -1;
+    }
+
+    .profile-box img {
+        max-width: 280px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">MOS<span>IUR.</span></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div>
+                <div class="tag">Welcome to my portfolio</div>
+
+                <h1>Hi, I'm <span>Mosiur Rahaman</span></h1>
+
+                <h3>Full-stack developer | Digital Marketing | Tech Enthusiast</h3>
+
+                <p>
+                    I'm an engineering student passionate about real world technology,
+                    programming and innovation. Currently exploring
+                    Web Development, Artificial Intelligence,
+                    Digital Marketing, Real World and so on.
+                </p>
+
+                <div class="buttons">
+                    <a href="#projects" class="btn primary">Explore My Work</a>
+                    <a href="#contact" class="btn secondary">Contact Me</a>
+                </div>
+            </div>
+
+            <div class="profile-box">
+                <img src="mosiur developer.jpeg"
+                     alt="Mosiur Rahaman">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>About <span>Me</span></h2>
+            <p>Get to know me better</p>
+        </div>
+
+        <div class="about-content">
+            <p>
+                Hello! I'm Mosiur Rahaman, a B.Tech student
+                specializing in Electronics and Communication
+                Engineering.
+            </p>
+
+            <p>
+                I enjoy learning new technologies and understanding
+                how things work. My interests include programming,
+                artificial intelligence, cybersecurity and
+                building useful digital products.
+            </p>
+
+            <p>
+                My goal is to continuously improve my technical
+                knowledge, work on real-world projects and
+                build a meaningful career in the technology field.
+            </p>
+
+            <div class="info-grid">
+                <div class="info">
+                    <strong>Name:</strong> Mosiur Rahaman
+                </div>
+
+                <div class="info">
+                    <strong>Degree:</strong> B.Tech
+                </div>
+
+                <div class="info">
+                    <strong>Department:</strong> ECE
+                </div>
+
+                <div class="info">
+                    <strong>University:</strong> MAKAUT
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>My <span>Interests</span></h2>
+            <p>Technologies I'm exploring and learning</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <div class="icon">💻</div>
+                <h3>Programming</h3>
+                <p>C Programming, Data Structures,
+                   Java and Problem Solving.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript and
+                   Responsive Website Design.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">🤖</div>
+                <h3>AI & Machine Learning</h3>
+                <p>Exploring Artificial Intelligence,
+                   Machine Learning and Automation.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">🔐</div>
+                <h3>Digital Marketing</h3>
+                <p>Networking,Communication
+                    and Digital Product .</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">📊</div>
+                <h3>Explor Real World</h3>
+                <p> Data Analysis , Secruty manage,
+                   Visualization and Insights.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="icon">🎬</div>
+                <h3>Content Creation</h3>
+                <p>Creative ideas, digital storytelling
+                   and YouTube content creation.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>My <span>Education</span></h2>
+            <p>Academic journey</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Bachelor of Technology (B.Tech)</h3>
+            <p>Electronics & Communication Engineering</p>
+            <p>Maulana Abul Kalam Azad University of Technology (MAKAUT)</p>
+            <p>Currently pursuing undergraduate studies.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>My <span>Projects</span></h2>
+            <p>Some of my learning and creative projects</p>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A responsive personal website built using
+                    HTML, CSS and JavaScript.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Food Delivery Website</h3>
+                <p>
+                    A food delivery website concept
+                    inspired by modern food ordering platforms.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Java Programming Projects</h3>
+                <p>
+                    Practicing data structures, linked lists,
+                    sorting and searching algorithms.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <h3>Content Creation</h3>
+                <p>
+                    Developing creative ideas and digital
+                    content for my YouTube channel.
+                </p>
+                <br>
+                <a href="https://www.youtube.com/"
+                   target="_blank" class="btn secondary">
+                    YouTube
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Contact <span>Me</span></h2>
+            <p>Let's connect and share ideas(mosiurlifestyle10@gmail.com)</p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Have an idea?</h2>
+
+            <p>
+                I'm always interested in learning,
+                creating and exploring new opportunities.
+            </p>
+
+            <a href="mailto:yourmail@example.com"
+               class="btn primary">
+                Send Me an Email
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Mosiur Rahaman.
+       All Rights Reserved.</p>
+    <p>Designed & Developed with @mosiur ❤️</p>
+</footer>
+
+<script>
+
+// Mobile navigation
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// Close menu after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+// Automatic current year
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
